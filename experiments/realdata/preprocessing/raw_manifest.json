@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "file": "pagecounts-20071209-180000.gz",
+      "sha256": "a9016fd766ed28ea66a2529effcb26743a80c2600710211282e178947fc14bc4",
+      "url": "https://dumps.wikimedia.org/other/pagecounts-raw/2007/2007-12/pagecounts-20071209-180000.gz"
+    },
+    {
+      "file": "pagecounts-20071209-190000.gz",
+      "sha256": "0b031996f83b43c75d3d338b0d68a7b69244807d0958ae55c4eddc1a06a727cf",
+      "url": "https://dumps.wikimedia.org/other/pagecounts-raw/2007/2007-12/pagecounts-20071209-190000.gz"
+    },
+    {
+      "file": "pagecounts-20071209-200000.gz",
+      "sha256": "11193ce3608c20dc22f882fa7f8c9a54d8f966aa632e292c7ce10b8177e93698",
+      "url": "https://dumps.wikimedia.org/other/pagecounts-raw/2007/2007-12/pagecounts-20071209-200000.gz"
+    },
+    {
+      "file": "pagecounts-20071209-210000.gz",
+      "sha256": "42a8594d0b26e6dada15db7c35039ffc583abdf82afceabd0b451174da4f8019",
+      "url": "https://dumps.wikimedia.org/other/pagecounts-raw/2007/2007-12/pagecounts-20071209-210000.gz"
+    },
+    {
+      "file": "pagecounts-20071209-220001.gz",
+      "sha256": "c112640f0b3955cf13056f04fa348176c3e85f2188711ea2c6894c68e640ccfe",
+      "url": "https://dumps.wikimedia.org/other/pagecounts-raw/2007/2007-12/pagecounts-20071209-220001.gz"
+    },
+    {
+      "file": "pagecounts-20071209-230000.gz",
+      "sha256": "f35537ebcfad8cff49d74a80ca53eb6222c7a8723073bc138c456585b9b84123",
+      "url": "https://dumps.wikimedia.org/other/pagecounts-raw/2007/2007-12/pagecounts-20071209-230000.gz"
+    }
+  ],
+  "score_count": 108875,
+  "score_npy_sha256": "28645c083d4b5178120a76616b4d6a99474afa5838fee08fd009b5c97bb429ae"
+}

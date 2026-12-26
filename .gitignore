@@ -1,0 +1,23 @@
+# Generated outputs and optional raw Wikimedia archives
+/runs/
+/experiments/*/reference/
+/experiments/simulation/data/scores.npy
+/experiments/allocation/data/scores.npy
+/experiments/bias_variance/expected.csv
+traces/
+*.npz
+/raw/
+pagecounts-*.gz
+# Local Python and editor files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+._*
+.vscode/
+.idea/
+.env

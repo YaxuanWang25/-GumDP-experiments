@@ -1,0 +1,52 @@
+{
+  "d": 10000,
+  "Delta_h": 0.01,
+  "m1": 20,
+  "a": 5,
+  "repetitions": 200,
+  "score_seed": 71003001,
+  "selection_seed_base": 671003001,
+  "release_seed_base": 671103001,
+  "anchor": {
+    "epsilon": 0.3,
+    "delta": 1e-05,
+    "k": 25
+  },
+  "sweeps": {
+    "epsilon": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "delta": [
+      0.001,
+      0.0001,
+      1e-05,
+      1e-06
+    ],
+    "k": [
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ]
+  },
+  "methods": [
+    "JG-RNM",
+    "TG-RNM",
+    "Laplace-RNM",
+    "GG-RNM"
+  ],
+  "metrics": "Prop_k is oracle top-k index recovery. MSE_k is mean squared error of the peeling-order release relative to ordered original scores.",
+  "experiment": "simulation",
+  "figures": [
+    "Figure 3"
+  ],
+  "score_model": "h=-log(U) for background; h=-log(Phi(Z-a)) for m1 randomly positioned signal items, with independent U~Uniform(0,1), Z~N(0,1). The saved realization is reused.",
+  "score_sha256": "de711d1b124a56c2b4b7248aa6531cfdb0a836cf1218eb2d59ecc8fdf8a4c111",
+  "score_sha256_9dp": "f301c4dd60a78e31c29e313a9a3b1f9028145c6c7fafc86b2378d3a81ebd5906"
+}

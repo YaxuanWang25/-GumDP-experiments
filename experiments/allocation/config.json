@@ -1,0 +1,35 @@
+{
+  "m1": 15,
+  "d": 10000,
+  "a": 4,
+  "Delta_h": 0.01,
+  "repetitions": 200,
+  "score_seed": 71003001,
+  "selection_seed": 2026510302,
+  "release_seed": 2026510431,
+  "experiment": "allocation",
+  "figures": [
+    "Figure R1"
+  ],
+  "epsilon": 0.5,
+  "delta": 1e-05,
+  "k": 20,
+  "rho": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "methods": [
+    "JG-RNM",
+    "TG-RNM",
+    "Laplace-RNM",
+    "GG-RNM"
+  ],
+  "score_sha256": "e10c9d8cc5c77a9f7b15bc7de170bfa8be7568b3880fcd96c967f6bdc8264c4c",
+  "score_sha256_9dp": "38cd9ff575b337b4b99f7327dc9c397438dc89c3a94951c867a32d495fa0d39b",
+  "metrics": "Prop_k measures index recovery. MSE_k compares scores in peeling order with the ordered top k true scores."
+}

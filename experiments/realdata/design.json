@@ -1,0 +1,301 @@
+{
+  "anchor": {
+    "epsilon": 0.5,
+    "delta": 1e-05,
+    "k": 15
+  },
+  "sweeps": {
+    "epsilon": [
+      0.05,
+      0.075,
+      0.1,
+      0.125,
+      0.15,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "delta": [
+      0.001,
+      0.0001,
+      1e-05,
+      1e-06,
+      1e-07
+    ],
+    "k": [
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      75
+    ]
+  },
+  "B": [
+    1,
+    2,
+    5,
+    10,
+    15,
+    20,
+    30,
+    50
+  ],
+  "unique_configurations": [
+    {
+      "epsilon": 0.05,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.075,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.1,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.125,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.15,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.2,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.3,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.4,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "epsilon",
+        "delta",
+        "k",
+        "B"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 0.001,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "delta"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "delta"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "delta"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-07,
+      "k": 15,
+      "B": 1,
+      "memberships": [
+        "delta"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 20,
+      "B": 1,
+      "memberships": [
+        "k"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 25,
+      "B": 1,
+      "memberships": [
+        "k"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 30,
+      "B": 1,
+      "memberships": [
+        "k"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 40,
+      "B": 1,
+      "memberships": [
+        "k"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 50,
+      "B": 1,
+      "memberships": [
+        "k"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 75,
+      "B": 1,
+      "memberships": [
+        "k"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 2,
+      "memberships": [
+        "B"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 5,
+      "memberships": [
+        "B"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 10,
+      "memberships": [
+        "B"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 15,
+      "memberships": [
+        "B"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 20,
+      "memberships": [
+        "B"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 30,
+      "memberships": [
+        "B"
+      ]
+    },
+    {
+      "epsilon": 0.5,
+      "delta": 1e-05,
+      "k": 15,
+      "B": 50,
+      "memberships": [
+        "B"
+      ]
+    }
+  ],
+  "methods": [
+    "JG",
+    "TG",
+    "Laplace",
+    "GG"
+  ],
+  "repetitions": 1000,
+  "batch": 100,
+  "selection_seed_base": 2026121901,
+  "release_seed_base": 2026121902,
+  "identity_seed_base": 2026121903,
+  "score_file_sha256": "28645c083d4b5178120a76616b4d6a99474afa5838fee08fd009b5c97bb429ae",
+  "dimension": 108875,
+  "main_B": 1,
+  "design_id": "rounded_e05_d1e5_k15",
+  "scope": "Only the configurations displayed in manuscript Figure 4 and Figure B.3; fixed scores and algorithm-noise seeds from the reported experiments."
+}
