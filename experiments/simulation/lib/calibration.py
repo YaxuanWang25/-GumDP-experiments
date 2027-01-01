@@ -1,4 +1,4 @@
-"""Displayed Fig. 3 calibrations using public parameters only.
+"""Displayed Fig. 2 calibrations using public parameters only.
 
 The TG calculation chooses the proof budget split by minimizing the
 privacy bound. Calibration uses only public parameters.

@@ -6,9 +6,9 @@ Install the dependencies in the [main guide](../../README.md) and run the follow
 python experiments/theory/run.py plot --output runs/theory-plots
 ```
 
-The script evaluates the formulas using [parameters.json](parameters.json), saves seven CSV files and `certificates.json` under `runs/theory-plots/data/`, and renders the five figures in PDF, SVG and PNG. It also places a copy of `response_q12b.csv` alongside the figures.
+The script evaluates the formulas using [parameters.json](parameters.json), saves five CSV files and `certificates.json` under `runs/theory-plots/data/`, and renders Figures 1, B.1 and B.2 in PDF, SVG and PNG.
 
-To compute the data once, check them and reuse them for plotting, run
+To compute the data once, verify the results and reuse them for plotting, run
 
 ```sh
 python experiments/theory/run.py compute --output runs/theory-data
@@ -16,18 +16,16 @@ python experiments/theory/run.py verify --data runs/theory-data --output runs/th
 python experiments/theory/run.py plot --data runs/theory-data --output runs/theory-recomputed
 ```
 
-After `python reproduce.py run`, use `--data runs/run/data/theory` to reuse the full run. With no `--data`, `verify` performs the calculations in a temporary directory and keeps only the JSON report.
+After `python reproduce.py run`, use `--data runs/run/data/theory` to reuse the full run. The privacy comparison for Q1.2b is in `runs/run/data/theory/response_q12b.csv`. With no `--data`, `verify` performs the calculations in a temporary directory and keeps only the JSON report.
 
-| Location | Output stem | Calculation |
+| Location | Data file | Calculation |
 | --- | --- | --- |
-| Figure 1(a) | `figure_1a` | Two directional Gumbel trade-offs and their convex envelope for μ = 1 |
-| Figure 1(b) | `figure_1b` | Single-release bound for μ = 0.5, 1, 1.5, 2 |
-| Figure 2 | `figure_2` | Ten-fold composition for μ = 0.2, 0.4, 0.6, 0.8, 1 |
-| Figure B.1 | `figure_B1` | GumDP versus basic and advanced composition |
-| Figure B.2 | `figure_B2a`, `figure_B2b` | Single-round and peeling bounds with and without common monotonicity |
+| Figure 1 | `figure_1.csv` | Two directional Gumbel trade-offs and their convex envelope for μ = 1 |
+| Figure B.1 | `figure_B1.csv` | GumDP versus basic and advanced composition |
+| Figure B.2 | `figure_B2a.csv`, `figure_B2b.csv` | Single-round and peeling bounds with and without common monotonicity |
 | Response Q1.2b | `response_q12b.csv` | Separate and joint privacy accounting under common monotonicity |
 
-Figure B.2 combines the two panels in one plot. The file `certificates.json` records the privacy budget allocations for Figure B.2(b).
+Figure B.2 combines both panels in `figure_B2.pdf` and the corresponding SVG and PNG files. The file `certificates.json` records the privacy budget allocations for Figure B.2(b).
 
 ## Interpreting the comparisons
 
@@ -37,7 +35,7 @@ In Q1.2b, separate accounting uses a μ-bounded-range selection guarantee and th
 
 ## Numerical checks
 
-Figures 1 and 2 use 14,008 coordinates calculated at increments of 0.001 in the type I error. The checks cover the grid, the range of the trade-off functions, monotonicity, convexity, the two directional curves and the diagonal baseline. For each symmetric envelope, the code checks inverse symmetry and compares the intercept of its central linear segment with $1-\delta(0)$ using an independent evaluation of the privacy profile. The absolute tolerance is 10⁻¹².
+Figure 1 uses 3,003 coordinates across three curves, with the type I error running from 0 to 1 in increments of 0.001. The checks cover the grid, the range of the trade-off functions, monotonicity, convexity, the two directional formulas and the envelope bound. The code checks inverse symmetry using the chi-square formula for a single round and compares the intercept of the central segment with $1-\delta(0)$ using an independent evaluation of the privacy profile. The absolute tolerance is 10⁻¹².
 
 For Figure B.1, verification checks the basic and advanced bounds by allocating δ directly, with relative tolerance 10⁻⁸. It also checks that the gap between the two composition bounds widens on the reported grid. The Gumbel profiles in Figures B.1 and B.2(a) are checked using 80-digit decimal arithmetic with relative tolerance 10⁻⁹.
 

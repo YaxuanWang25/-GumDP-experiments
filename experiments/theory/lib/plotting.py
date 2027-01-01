@@ -8,6 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from .analytic import contacts
+
 
 def read_csv(path):
     with path.open(newline="") as f:
@@ -45,41 +47,80 @@ def _save(fig, output, name):
     return dict(figure=name, clipped_artists=outside)
 
 
-def analytic(data, output, name):
-    rows = read_csv(data / (name + ".csv"))
-    plt.rcParams.update(plt.rcParamsDefault)
+PANEL_W, PANEL_H = 1.25, 1.20
+INK = "#213447"
+
+
+def analytic(data, output, mu):
+    rows = read_csv(data / "figure_1.csv")
+    appendix_style()
     plt.rcParams.update(
-        {"font.size": 10, "pdf.fonttype": 42, "ps.fonttype": 42, "path.simplify": False}
+        {
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.edgecolor": "#8A96A3",
+            "axes.labelcolor": INK,
+            "text.color": INK,
+            "xtick.color": INK,
+            "ytick.color": INK,
+            "xtick.major.size": 2.5,
+            "ytick.major.size": 2.5,
+            "svg.fonttype": "none",
+        }
     )
-    fig, ax = plt.subplots(figsize=(6.4, 4.8))
-    if name == "figure_1a":
-        labels = [
-            r"$T(\mathrm{Gum}(\mu,1),\mathrm{Gum}(0,1))$",
-            r"$T(\mathrm{Gum}(0,1),\mathrm{Gum}(\mu,1))$",
-            r"$B_\mu$",
-        ]
-        styles = [
-            dict(color="red", alpha=0.8, lw=2),
-            dict(color="blue", alpha=0.8, lw=2),
-            dict(color="black", ls="--", lw=2),
-        ]
-    else:
-        mus = [0.5, 1, 1.5, 2] if name == "figure_1b" else [0.2, 0.4, 0.6, 0.8, 1]
-        labels = [
-            rf"$B_{{{m:g}}}$" if name == "figure_1b" else rf"$B_{{{m:g}}}^{{10}}$" for m in mus
-        ] + [None]
-        styles = [dict(lw=1.5) for _ in mus] + [dict(color="black", ls="--", lw=1.5)]
+    # Keep the plotting area the same size as each experimental panel.
+    width = 0.40 * 372 / 72.27
+    height = 139 / 72
+    bottom = 24 / 72
+    fig = plt.figure(figsize=(width, height))
+    left = (width - PANEL_W) / 2
+    ax = fig.add_axes([left / width, bottom / height, PANEL_W / width, PANEL_H / height])
+    ax.grid(axis="y", color="#E4E9EE", linewidth=0.8)
+    ax.set_axisbelow(True)
+    labels = [
+        r"$T(\mathrm{Gum}(\mu,1),\mathrm{Gum}(0,1))$",
+        r"$T(\mathrm{Gum}(0,1),\mathrm{Gum}(\mu,1))$",
+        r"$B_\mu$",
+    ]
+    styles = [
+        dict(color="#705A92", lw=0.8),
+        dict(color="#238A8D", lw=0.8),
+        dict(color="#AD244B", lw=1, ls="--"),
+    ]
     for i, (label, style) in enumerate(zip(labels, styles)):
         r = [r for r in rows if int(r["curve"]) == i]
-        ax.plot([x["alpha"] for x in r], [x["beta"] for x in r], label=label, **style)
-    if name == "figure_1a":
-        a1 = np.exp(1 / np.expm1(-1))
-        a2 = -np.expm1(np.exp(-1) / np.expm1(-1))
-        ax.plot([a1, a2], [a2, a1], "k.", ms=5)
+        alpha = np.array([v["alpha"] for v in r])
+        beta = np.array([v["beta"] for v in r])
+        ax.plot(alpha, beta, label=label, **style)
+    a1, a2 = contacts(mu)
+    for i, (x, y) in enumerate([(a1, a2), (a2, a1)], 1):
+        ax.plot([x, x], [0, y], color="#667889", lw=0.6, ls=(0, (3, 2)), zorder=1.8)
+        ax.plot(
+            [x, x], [0, y], "o", color=INK, ms=3, mec="white", mew=0.4,
+            clip_on=False, zorder=4,
+        )
+        ax.annotate(
+            rf"$\alpha_{i}$", (x, 0), xytext=(-2, 4), textcoords="offset points",
+            ha="right", va="bottom",
+        )
     ax.set(xlabel="type I error", ylabel="type II error", xlim=(0, 1), ylim=(0, 1))
-    ax.set_aspect("equal")
-    ax.legend(loc="upper right", frameon=True)
-    return _save(fig, output, name)
+    ticks = np.linspace(0, 1, 6)
+    ax.set_xticks(ticks)
+    ax.set_yticks(ticks)
+    legend = fig.legend(
+        *ax.get_legend_handles_labels(),
+        loc="upper center", bbox_to_anchor=(0.5, 1 - 0.025 / height),
+        ncol=2, frameon=False,
+        handlelength=1.6, handletextpad=0.35, columnspacing=0.9,
+        labelspacing=0.35, borderaxespad=0, borderpad=0,
+    )
+    for line in legend.get_lines():
+        line.set_linewidth(0.9)
+    np.testing.assert_allclose(
+        np.array(ax.get_position().size) * fig.get_size_inches(), [PANEL_W, PANEL_H],
+        rtol=0, atol=1e-12,
+    )
+    return _save(fig, output, "figure_1")
 
 
 def appendix_style():
@@ -159,7 +200,7 @@ def monotonicity(data, output):
         fig.add_axes([x / width, 0.53 / height, 1.25 / width, 1.2 / height]) for x in [0.56, 2.36]
     ]
     styles = [
-        dict(color="#A7224D", ls="-", marker="o", lw=1, ms=2.7, label="Using Assumption 1"),
+        dict(color="#A7224D", ls="-", marker="o", lw=1, ms=2.7, label="With monotonicity"),
         dict(color="#236D91", ls="--", marker="s", lw=1, ms=2.7, label="Without monotonicity"),
     ]
     for key, style in zip(["delta_using_assumption", "delta_general"], styles):
@@ -206,9 +247,10 @@ def monotonicity(data, output):
     return _save(fig, output, "figure_B2")
 
 
-def plot_all(data, output):
+def plot_all(data, output, mu):
     output.mkdir(parents=True, exist_ok=True)
-    return [analytic(data, output, n) for n in ["figure_1a", "figure_1b", "figure_2"]] + [
+    return [
+        analytic(data, output, mu),
         composition(data, output),
         monotonicity(data, output),
     ]

@@ -297,5 +297,5 @@
   "dimension": 108875,
   "main_B": 1,
   "design_id": "rounded_e05_d1e5_k15",
-  "scope": "Only the configurations displayed in manuscript Figure 4 and Figure B.3; fixed scores and algorithm-noise seeds from the reported experiments."
+  "scope": "Only the configurations displayed in manuscript Figure 3 and Figure B.3; fixed scores and algorithm-noise seeds from the reported experiments."
 }

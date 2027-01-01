@@ -1,4 +1,4 @@
-"""Plot the six panels of Figure 3."""
+"""Plot the six panels of Figure 2."""
 
 import hashlib
 import json
@@ -13,6 +13,8 @@ import matplotlib.pyplot as plt
 from matplotlib.text import Text
 from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
 from matplotlib.transforms import ScaledTranslation
+
+from plot_legend import add_legend
 
 ROOT = Path(__file__).resolve().parent
 DESIGN = {}
@@ -175,26 +177,9 @@ def style(ax, parameter, metric, grid, ylimits):
         )
 
 
-def finish(fig, name, checks, rows, columns, legend_columns, extra):
-    handles, labels = fig.axes[0].get_legend_handles_labels()
+def finish(fig, name, checks, rows, columns, extra):
     width, height = fig.get_size_inches()
-    legend = fig.legend(
-        handles,
-        labels,
-        loc="upper center",
-        bbox_to_anchor=(0.5, 1 - 0.025 / height),
-        ncol=legend_columns,
-        frameon=False,
-        fontsize=FONT,
-        handlelength=1.6,
-        handletextpad=0.35,
-        columnspacing=0.9,
-        labelspacing=0.35,
-        borderaxespad=0.0,
-    )
-    for obj in legend.get_lines():
-        obj.set_linewidth(0.9)
-        obj.set_markersize(2.6)
+    legend = add_legend(fig, FONT)
     for ax in fig.axes:
         for text in ax.findobj(Text):
             text.set_fontsize(FONT)
@@ -292,7 +277,7 @@ def plot(input_folder, output_folder, config):
             at_anchor = z[z[parameter] == DESIGN["anchor"][parameter]].iloc[0]
             anchors.setdefault(method, []).append([float(at_anchor.prop), float(at_anchor.mse)])
             plotted.extend(
-                dict(row, figure="figure_3", sweep=parameter) for row in z.to_dict("records")
+                dict(row, figure="figure_2", sweep=parameter) for row in z.to_dict("records")
             )
             for row, metric in enumerate(("prop", "mse")):
                 line(axes[row, column], z, parameter, metric, method, 3 * row + column, checks)
@@ -304,11 +289,10 @@ def plot(input_folder, output_folder, config):
     axes[1, 0].set_ylabel(r"$\mathrm{MSE}_k$")
     finish(
         fig,
-        "figure_3",
+        "figure_2",
         checks,
         2,
         3,
-        2,
         {
             "anchor": DESIGN["anchor"],
             "sweeps": DESIGN["sweeps"],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Figure 3 on a fixed vector of simulated scores."""
+"""Reproduce Figure 2 on a fixed vector of simulated scores."""
 
 import argparse
 import json
@@ -334,7 +334,7 @@ def main():
         "--repetitions", type=int, help="run only; default 200, smaller values are smoke checks"
     )
     ap.add_argument(
-        "--methods", nargs="+", choices=CONFIG["methods"], help="Method names from Figure 3"
+        "--methods", nargs="+", choices=CONFIG["methods"], help="Method names from Figure 2"
     )
     for key, tp in [("epsilon", float), ("delta", float), ("k", int)]:
         ap.add_argument("--" + key, type=tp)

@@ -1,4 +1,4 @@
-"""Plot the three parameter sweeps in Figure 4 with B = 1."""
+"""Plot the three parameter sweeps in Figure 3 with B = 1."""
 
 import hashlib
 import json
@@ -14,13 +14,15 @@ import pandas as pd
 from matplotlib.text import Text
 from matplotlib.ticker import FixedLocator, ScalarFormatter
 
+from plot_legend import add_legend
+
 STYLES = {
     "JG": ("JG-RNM", "#AD244B", "o", "-"),
     "TG": ("TG-RNM", "#705A92", "s", "-"),
     "Laplace": ("Laplace-RNM", "#238A8D", "^", "-"),
     "GG": ("GG-RNM", "#C88A25", "v", "-"),
 }
-WIDTH, HEIGHT = 372 / 72.27, 4.18
+WIDTH = 372 / 72.27
 PANEL_W, PANEL_H, LEFT, RIGHT, BOTTOM, ROW_GAP = 1.25, 1.20, 0.56, 0.12, 0.48, 0.58
 COL_GAP = (WIDTH - LEFT - RIGHT - 3 * PANEL_W) / 2
 FONT = 8.0
@@ -219,29 +221,16 @@ def draw(source, output, design):
 
         axs[0, 0].set_ylabel(r"$\mathrm{Prop}_k$")
         axs[1, 0].set_ylabel(r"$\mathrm{MSE}_k$")
-        handles, labels = axs[0, 0].get_legend_handles_labels()
-        legend = fig.legend(
-            handles,
-            labels,
-            loc="upper center",
-            bbox_to_anchor=(0.5, 1 - 0.025 / height),
-            ncol=2,
-            frameon=False,
-            fontsize=FONT,
-            handlelength=1.6,
-            handletextpad=0.35,
-            columnspacing=0.9,
-            labelspacing=0.35,
-            borderaxespad=0.0,
-        )
-        for line in legend.get_lines():
-            line.set_linewidth(0.9)
-            line.set_markersize(2.6)
+        legend = add_legend(fig, FONT)
         for ax in fig.axes:
             for text in ax.findobj(Text):
                 text.set_fontsize(FONT)
         fig.canvas.draw()
         renderer = fig.canvas.get_renderer()
+        legend_box = legend.get_window_extent(renderer)
+        assert fig.bbox.contains(legend_box.x0, legend_box.y0) and fig.bbox.contains(
+            legend_box.x1, legend_box.y1
+        )
         min_clearance = float("inf")
         for ax in fig.axes:
             assert not ax.get_title()
@@ -268,6 +257,7 @@ def draw(source, output, design):
                 assert clearance > 0, (dataset, line.get_label(), clearance)
                 min_clearance = min(min_clearance, clearance)
             text_box = ax.get_tightbbox(renderer)
+            assert legend_box.y0 > text_box.y1
             assert fig.bbox.contains(text_box.x0, text_box.y0) and fig.bbox.contains(
                 text_box.x1, text_box.y1
             )
@@ -279,7 +269,7 @@ def draw(source, output, design):
             )
         assert len(checks) == 6 * len(STYLES)
         assert point_count == 2 * len(STYLES) * sum(map(len, cfg["sweeps"].values()))
-        stem = "figure_4"
+        stem = "figure_3"
         for ext in os.environ.get("FIGURE_FORMATS", "pdf,png,svg").split(","):
             fig.savefig(OUT / f"{stem}.{ext}", dpi=220, bbox_inches=None, pad_inches=0)
         report = dict(

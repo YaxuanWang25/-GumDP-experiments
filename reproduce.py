@@ -20,6 +20,27 @@ STUDIES = ("simulation", "realdata", "allocation")
 EXTRA_KEY = {"simulation": [], "realdata": ["B"], "allocation": ["rho"]}
 # Paper and response-letter grids, counting each shared setting only once.
 DESIGNS = {"simulation": (52, 200), "realdata": (104, 1000), "allocation": (22, 200)}
+FIGURES = {
+    "theory": ("1", "B1", "B2"),
+    "simulation": ("2",),
+    "realdata": ("3", "B3"),
+    "allocation": ("R1",),
+}
+FORMATS = ("pdf", "png", "svg")
+
+
+def check_figures(out):
+    """Check the complete list of manuscript and response figures before reporting success."""
+    expected = {
+        out / group / f"figure_{number}.{ext}"
+        for group, numbers in FIGURES.items()
+        for number in numbers
+        for ext in FORMATS
+    }
+    actual = {p for ext in FORMATS for p in out.glob(f"*/figure_*.{ext}") if p.stat().st_size}
+    if actual != expected:
+        raise ValueError(f"Missing or empty figures: {expected - actual}. Unexpected: {actual - expected}")
+    return sorted(path.relative_to(out).as_posix() for path in actual if path.suffix == ".pdf")
 
 
 def study_summary(study, folder, calibration=False):
@@ -84,9 +105,11 @@ def reproduce(action, out):
             call(study, "plot", out / study, "--input", source)
 
     if action != "calibrate":
-        # Table R2 uses the same releases as Figures 3 and 4.
+        # Table R2 uses the same releases as Figures 2 and 3.
         call("bias_variance", "compute", out / "tables", "--input", out / "data")
         call("methods", "export", out / "tables")
+    if render:
+        summary["figures"] = check_figures(out)
 
     summary["status"] = "passed"
     (out / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
@@ -112,7 +135,7 @@ def main():
         parser.error("Run without Python optimization flags so all checks are active.")
     os.environ["PYTHONUTF8"] = "1"
     os.environ["MPLBACKEND"] = "Agg"
-    os.environ["FIGURE_FORMATS"] = "pdf,png,svg"
+    os.environ["FIGURE_FORMATS"] = ",".join(FORMATS)
     with tempfile.TemporaryDirectory(prefix="gumdp-") as cache:
         os.environ["MPLCONFIGDIR"] = cache
         reproduce(args.action, out)

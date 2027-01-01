@@ -44,7 +44,7 @@
   "metrics": "Prop_k is oracle top-k index recovery. MSE_k is mean squared error of the peeling-order release relative to ordered original scores.",
   "experiment": "simulation",
   "figures": [
-    "Figure 3"
+    "Figure 2"
   ],
   "score_model": "h=-log(U) for background; h=-log(Phi(Z-a)) for m1 randomly positioned signal items, with independent U~Uniform(0,1), Z~N(0,1). The saved realization is reused.",
   "score_sha256": "de711d1b124a56c2b4b7248aa6531cfdb0a836cf1218eb2d59ecc8fdf8a4c111",

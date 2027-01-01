@@ -1,12 +1,12 @@
-# Simulation · Figure 3
+# Simulation · Figure 2
 
-Run from the repository root with the environment in the [main guide](../../README.md). Use a new output path for each command. To reproduce Figure 3 in one step, run
+Run from the repository root with the environment in the [main guide](../../README.md). Use a new output path for each command. To reproduce Figure 2 in one step, run
 
 ```sh
 python experiments/simulation/run.py plot --output runs/sim-figure
 ```
 
-The script generates the scores and the parameter grid from [config.json](config.json), calibrates the noise scales and samples the releases. It writes the generated data to `runs/sim-figure/data/` and the figure in PDF, PNG and SVG formats to `runs/sim-figure/`. The file `plotted_data.csv` contains the panel coordinates.
+The script generates the scores and the parameter grid from [config.json](config.json), calibrates the noise scales and samples the releases. It writes the generated data to `runs/sim-figure/data/` and the figure as `figure_2.pdf`, `figure_2.png` and `figure_2.svg` to `runs/sim-figure/`. The file `plotted_data.csv` contains the panel coordinates.
 
 To generate the data once and reuse them for verification and plotting, run
 
@@ -54,7 +54,7 @@ The [configuration](config.json) records score seed 71003001, selection seed `67
 
 [The sampler](lib/experiment.py) generates the ordered indices for Gumbel selection by ranking a single perturbed vector. This has the same index distribution as successive Gumbel draws with removal. Conditional on those indices, JG-RNM draws each centered maximum at the log-sum-exp location of the remaining scores. This reproduces the joint output distribution. TG-RNM and GG-RNM add independent Gumbel and Gaussian noise to the selected item's true score. Laplace-RNM uses fresh Laplace perturbations each round and an independent release draw.
 
-## Calibration for Figures 3, 4 and B.3
+## Calibration for Figures 2, 3 and B.3
 
 [Simulation calibration](lib/calibration.py) and [Wikipedia calibration](../realdata/lib/accounting.py) implement Appendix A.3 using [shared numerical profiles](../privacy.py). The target is $\delta'=\delta(1-10^{-5})$. Scalar inversions use a bracketing search and return the feasible endpoint at relative tolerance $10^{-8}$.
 

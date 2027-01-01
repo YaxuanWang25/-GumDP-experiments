@@ -12,6 +12,8 @@ python experiments/allocation/run.py plot --output runs/r1-figure
 
 The script generates a fixed vector of scores and calibrates the noise scales from [config.json](config.json). It samples all 22 settings and checks the results. It writes the data under `runs/r1-figure/data/` and saves `figure_R1.pdf`, `figure_R1.png` and `figure_R1.svg` in `runs/r1-figure/`.
 
+Matplotlib 3.10.8 with FreeType 2.14.3 reproduces the label placement in the response letter. Other FreeType versions can shift the text and legend slightly. The numerical values in `results.csv` are independent of the renderer.
+
 To generate the samples once and reuse them for verification and plotting, run
 
 ```sh
@@ -33,7 +35,7 @@ For a quick execution check, add `--repetitions 3` to a `run` command. Use the d
 
 ## Design
 
-- The [generator](../synthetic_scores.py) uses the two-component model with 10,000 items, 15 signals and shift 4. It checks the scores against the checksum in the configuration. All methods use this vector and sensitivity 0.01. Figure R1 has its own settings, distinct from manuscript Figure 3.
+- The [generator](../synthetic_scores.py) uses the two-component model with 10,000 items, 15 signals and shift 4. It checks the scores against the checksum in the configuration. All methods use this vector and sensitivity 0.01. Figure R1 has its own settings, distinct from manuscript Figure 2.
 - All methods release 20 index-score pairs with a total privacy budget of $\varepsilon=0.5$ and $\delta=10^{-5}$. The seven selection weights $\rho$ are 0.2 through 0.8 in increments of 0.1.
 - Each of the 22 configurations uses 200 Monte Carlo repetitions. The score, selection and release seeds are 71003001, 2026510302 and 2026510431. The code restarts the two noise streams for each configuration so methods share random numbers where applicable.
 - `prop` measures the fraction of the true top 20 indices recovered. `mse` compares each released score in peeling order to the true score of the corresponding rank. The released scores stay in their original order.

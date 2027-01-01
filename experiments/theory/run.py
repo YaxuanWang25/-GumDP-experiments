@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Figures 1, 2, B.1, B.2 and the privacy comparison in Q1.2b."""
+"""Reproduce Figures 1, B.1 and B.2 and the privacy comparison in Q1.2b."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import argparse
 import csv
 import json
 import math
-import shutil
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,7 +14,6 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 PARAMS = json.loads((ROOT / "parameters.json").read_text())
-MAIN = ("figure_1a", "figure_1b", "figure_2")
 
 
 def write_csv(path, rows, fields=None):
@@ -47,8 +45,7 @@ def compute(output):
     from privacy import gumbel_log_profile
 
     output.mkdir(parents=True, exist_ok=True)
-    for name in MAIN:
-        write_csv(output / f"{name}.csv", analytic_rows(name, PARAMS[name]))
+    write_csv(output / "figure_1.csv", analytic_rows(PARAMS["figure_1"]))
 
     params = PARAMS["appendix"]
     mu, delta = params["mu"], params["delta"]
@@ -94,17 +91,16 @@ def compute(output):
     write_csv(output / "response_q12b.csv", response_rows())
 
 
-def check_curves(name, rows):
-    """Check the grid, trade-off geometry and composition identities."""
+def check_curves(rows):
+    """Check the grid, directional trade-offs and envelope in Figure 1."""
     import numpy as np
 
     from lib.analytic import gum_dp_composition
     from lib.selection import high_precision_profile
 
-    params = PARAMS[name]
-    mus = np.atleast_1d(params["mu"])
-    k = params.get("k", 1)
-    count = 3 if name == "figure_1a" else len(mus) + 1
+    params = PARAMS["figure_1"]
+    mu = params["mu"]
+    count = 3
     size = round(params["alpha_max"] / params["alpha_step"]) + 1
     x = np.linspace(0, params["alpha_max"], size)
     tol = 1e-12
@@ -113,32 +109,23 @@ def check_curves(name, rows):
     if not np.array_equal(ids, np.repeat(np.arange(count), size)) or not np.allclose(
         alpha, np.tile(x, count), atol=tol, rtol=0
     ):
-        raise ValueError(f"Unexpected curve IDs or alpha grid in {name}")
+        raise ValueError("Unexpected curve IDs or alpha grid in Figure 1")
     y = np.array([r["beta"] for r in rows]).reshape(count, size)
     if (y < 0).any() or (y > 1 - x + tol).any():
-        raise ValueError(f"Invalid trade-off values in {name}")
+        raise ValueError("Invalid trade-off values in Figure 1")
     shape_ok = np.all(np.diff(y) <= tol) and np.all(np.diff(y, n=2) >= -tol)
-    if name == "figure_1a":
-        # The convex envelope lies below both directional curves.
-        mu = mus[0]
-        shape_ok &= np.allclose(y[0], 1 - x ** math.exp(-mu), atol=tol, rtol=0)
-        shape_ok &= np.allclose(y[1], (1 - x) ** math.exp(mu), atol=tol, rtol=0)
-        shape_ok &= np.all(y[2] <= np.minimum(y[0], y[1]) + tol)
-        envelopes = y[2:]
-    else:
-        envelopes = y[:-1]
-        shape_ok &= np.allclose(y[-1], 1 - x, atol=tol, rtol=0)
-        shape_ok &= np.all(np.diff(envelopes, axis=0) <= tol)
+    shape_ok &= np.allclose(y[0], 1 - x ** math.exp(-mu), atol=tol, rtol=0)
+    shape_ok &= np.allclose(y[1], (1 - x) ** math.exp(mu), atol=tol, rtol=0)
+    # The convex envelope lies below both directional curves.
+    beta = y[2]
+    shape_ok &= np.all(beta <= np.minimum(y[0], y[1]) + tol)
 
     # B(B(alpha)) = alpha. At epsilon = 0 the central line has intercept 1 - delta.
-    errors = []
-    for mu, beta in zip(mus, envelopes, strict=True):
-        inverse = gum_dp_composition(beta, k, mu)
-        delta_zero, _ = high_precision_profile(0, mu, k)
-        errors.extend([np.max(np.abs(inverse - x)), abs(np.min(x + beta) - (1 - delta_zero))])
-    error = float(max(errors))
+    inverse = gum_dp_composition(beta, 1, mu)
+    delta_zero, _ = high_precision_profile(0, mu, 1)
+    error = float(max(np.max(np.abs(inverse - x)), abs(np.min(x + beta) - (1 - delta_zero))))
     return dict(
-        figure=name,
+        figure="figure_1",
         points=len(rows),
         shape_passed=bool(shape_ok),
         max_identity_error=error,
@@ -150,7 +137,7 @@ def verify(data, output):
     """Validate computed data using mathematical identities and published values."""
     from lib.selection import high_precision_profile, release_eps
 
-    checks = [check_curves(name, read_csv(data / f"{name}.csv")) for name in MAIN]
+    checks = [check_curves(read_csv(data / "figure_1.csv"))]
     params = PARAMS["appendix"]
     mu, delta = params["mu"], params["delta"]
     ks = params["k"]
@@ -242,12 +229,11 @@ def verify(data, output):
 def plot(data, output):
     from lib.plotting import plot_all
 
-    check = plot_all(data, output)
+    check = plot_all(data, output, PARAMS["figure_1"]["mu"])
     (output / "plot_validation.json").write_text(json.dumps(check, indent=2) + "\n")
     if any(r["clipped_artists"] for r in check):
         raise SystemExit("Plot label clipping detected")
-    shutil.copyfile(data / "response_q12b.csv", output / "response_q12b.csv")
-    print(f"Saved five plots and the Q1.2b example to {output}")
+    print(f"Saved Figures 1, B.1 and B.2 to {output}")
 
 
 def main():
@@ -255,7 +241,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     calc = commands.add_parser("compute", help="Evaluate all theory curves and bounds")
     calc.add_argument("--output", type=Path, required=True)
-    draw = commands.add_parser("plot", help="Draw the theory figures and export Q1.2b")
+    draw = commands.add_parser("plot", help="Draw Figures 1, B.1 and B.2")
     draw.add_argument("--data", type=Path, help="Reuse computed data. By default, create OUTPUT/data/")
     draw.add_argument("--output", type=Path, required=True)
     check = commands.add_parser("verify", help="Check curves, privacy bounds and response values")

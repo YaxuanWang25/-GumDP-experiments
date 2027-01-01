@@ -1,6 +1,6 @@
 # Table R2 — bias, variance and score error
 
-Table R2 in the response to Q2.1a uses the reference settings from Figures 3 and 4. Each method shares the same fixed scores within a study.
+Table R2 in the response to Q2.1a uses the reference settings from Figures 2 and 3. Each method shares the same fixed scores within a study.
 
 | Study | ε | δ | k | Repetitions per method |
 | --- | ---: | ---: | ---: | ---: |
@@ -40,6 +40,5 @@ The script checks the per-repetition MSE, the reported mean MSE, and the identit
 - `bias_variance.csv` contains unscaled estimates for all eight study–method combinations.
 - `table_R2.csv` and `table_R2.md` display three decimal places after dividing the webpage entries by 1,000.
 - `validation.json` records the checks and the SHA-256 digest of the four formatted rows.
-- `expected.csv` is a local copy exported only after all 24 values match Table R2 at display precision. The script never reads it as an input.
 
-For the published repetition counts, the script compares the computed digest with a fixed digest derived from the response letter. The digest covers the method names and six three-decimal values per row, in table order, with comma separators, UTF-8 encoding and a single LF after each row. The header is excluded. Reduced runs check the decomposition but skip the published-value comparison and `expected.csv` export.
+For the published repetition counts, the script compares the computed digest with a fixed digest derived from the response letter. The digest covers the method names and six three-decimal values per row, in table order, with comma separators, UTF-8 encoding and a single LF after each row. The header is excluded. Reduced runs check the decomposition but skip the published-value comparison.

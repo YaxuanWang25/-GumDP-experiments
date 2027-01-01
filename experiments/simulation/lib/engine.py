@@ -1,4 +1,4 @@
-"""Fixed-seed peeling samplers for Figure 3."""
+"""Fixed-seed peeling samplers for Figure 2."""
 
 import numpy as np
 

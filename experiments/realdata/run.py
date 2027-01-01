@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the real-data results displayed in manuscript Figures 4 and B.3.
+"""Reproduce the real-data results displayed in manuscript Figures 3 and B.3.
 
 The default run calibrates and samples the 26 configurations in design.json.
 Every command writes to a new output directory.

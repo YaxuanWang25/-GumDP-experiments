@@ -1,4 +1,4 @@
-"""Generate the fixed two-component score vectors for Figures 3 and R1."""
+"""Generate the fixed two-component score vectors for Figures 2 and R1."""
 
 import hashlib
 

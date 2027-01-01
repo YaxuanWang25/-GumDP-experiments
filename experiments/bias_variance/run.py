@@ -144,11 +144,7 @@ def main():
         writer.writeheader()
         writer.writerows(results.values())
     with (args.output / "table_R2.csv").open("w", newline="", encoding="utf-8") as stream:
-        csv.writer(stream).writerows(table)
-    if full:
-        # Export the verified snapshot only after the independent digest check.
-        with (args.output / "expected.csv").open("w", newline="", encoding="utf-8") as stream:
-            csv.writer(stream, lineterminator="\n").writerows(table)
+        csv.writer(stream, lineterminator="\n").writerows(table)
     lines = ["| " + " | ".join(row) + " |" for row in table]
     lines.insert(1, "|---|" + "---:|" * 6)
     (args.output / "table_R2.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

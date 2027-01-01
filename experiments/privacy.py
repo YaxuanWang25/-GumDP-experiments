@@ -1,6 +1,6 @@
 """Gumbel and exponential-mechanism privacy profiles used in the displayed experiments.
 
-The four utility benchmarks use Condition 1. The theory module also uses
+The four utility benchmarks use Assumption 2. The theory module also uses
 these functions with the directional bounds specified in Appendix A.1.
 Calibration depends only on public parameters. It gives sufficient noise scales.
 """
